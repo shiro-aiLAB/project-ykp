@@ -1,0 +1,4 @@
+race_id,race_date,venue,race_number,grade_category,race_name,distance_m,weather,track_condition,source
+2026-06-27_yashiro_10,2026-06-27,弥代,10,A級,A級決勝,2025,晴,良,manual_csv
+2026-06-27_yashiro_11,2026-06-27,弥代,11,S級,S級準決勝,2025,曇,良,manual_csv
+

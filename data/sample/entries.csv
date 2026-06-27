@@ -1,0 +1,8 @@
+race_id,player_id,bike_number,player_name,prefecture,birth_date,generation,class_name,leg_type,line_group,line_position,recent_score,win_rate,place_rate,b_count,h_count,s_count
+2026-06-27_yashiro_10,sato_taro_tokyo_19900101,1,佐藤太郎,東京,1990-01-01,99期,A級,逃げ,L1,先頭,88.5,0.22,0.41,12,8,3
+2026-06-27_yashiro_10,suzuki_jiro_chiba_19920303,2,鈴木次郎,千葉,1992-03-03,101期,A級,追込,L1,番手,87.2,0.18,0.39,1,2,5
+2026-06-27_yashiro_10,tanaka_saburo_osaka_19880505,3,田中三郎,大阪,1988-05-05,95期,A級,捲り,L2,先頭,86.9,0.16,0.35,6,5,2
+2026-06-27_yashiro_11,yamada_hayato_saitama_19940707,1,山田隼人,埼玉,1994-07-07,105期,S級,逃げ,L1,先頭,103.4,0.28,0.52,15,11,4
+2026-06-27_yashiro_11,kobayashi_makoto_gunma_19891212,2,小林誠,群馬,1989-12-12,97期,S級,差し,L1,番手,101.8,0.21,0.47,0,1,6
+2026-06-27_yashiro_11,ito_ren_aichi_19961120,3,伊藤蓮,愛知,1996-11-20,109期,S級,捲り,solo,単騎,100.9,0.19,0.43,4,3,1
+

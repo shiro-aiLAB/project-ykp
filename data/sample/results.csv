@@ -1,0 +1,4 @@
+race_id,first_player_id,second_player_id,third_player_id,result_order,winning_line,dominant_player_id,dominant_line_group,actual_development,payout_win,payout_exacta,payout_trifecta,finalized_at
+2026-06-27_yashiro_10,sato_taro_tokyo_19900101,suzuki_jiro_chiba_19920303,tanaka_saburo_osaka_19880505,1-2-3,逃げ,sato_taro_tokyo_19900101,L1,先行ライン主導,240,860,3250,2026-06-27 16:05:00
+2026-06-27_yashiro_11,yamada_hayato_saitama_19940707,kobayashi_makoto_gunma_19891212,ito_ren_aichi_19961120,1-2-3,逃げ,yamada_hayato_saitama_19940707,L1,S級先行ライン主導,180,640,2180,2026-06-27 16:40:00
+

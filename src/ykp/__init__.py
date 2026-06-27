@@ -1,0 +1,2 @@
+"""Yashiro Keirin Predictor package."""
+
