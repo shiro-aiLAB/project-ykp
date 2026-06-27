@@ -17,6 +17,7 @@ YKP は段階的に育てます。最初から複雑な機械学習やスクレ�
 - `docs/METRICS.md`
 - `docs/CSV_FORMAT.md`
 - `docs/GLOSSARY.md`
+- `docs/RACE_SIMULATOR.md`
 - `docs/PRIORITY.md`
 - `docs/FEATURES.md`
 - `docs/DECISIONS.md`
@@ -28,6 +29,32 @@ YKP は段階的に育てます。最初から複雑な機械学習やスクレ�
 - 予想だけでなく、結果照合と反省を中心にした設計になっている。
 - 評価指標、CSV仕様、用語定義が実装前に明文化されている。
 - 開発優先順位、機能一覧、設計判断の理由が明文化されている。
+- Race Simulator の目的、出力構造、Prediction Engine との分離方針が明文化されている。
+
+## Phase 0.3: Race Simulator 設計
+
+目的は、順位だけでなく展開を説明できる Race Simulator の責務と出力形式を定義することです。
+
+成果物:
+
+- `docs/RACE_SIMULATOR.md`
+
+確定方針:
+
+- Race Simulator は Prediction Engine と分離する。
+- v0.3 では既存 CSV カラムだけを使う前提にする。
+- 本物の確率ではなく、初期は rate / score として扱う。
+- 結果情報は参照しない。
+- ガールズは通常ライン前提ではなく個人戦として扱う。
+- line_group 欠損時は推定せず、情報不足としてコメントする。
+
+対象外:
+
+- Python 実装
+- SQLite
+- スクレイピング
+- 機械学習
+- 結果照合
 
 ## Phase 1: 手動データとルールベース予想
 

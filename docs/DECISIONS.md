@@ -123,3 +123,38 @@ Impact:
 - Phase 1 では「読める」「出せる」「追跡できる」を重視する。
 - Phase 2 では「保存できる」「照合できる」「集計できる」を重視する。
 
+## D008: Race Simulator は Prediction Engine と分離する
+
+Decision:
+
+Race Simulator は Prediction Engine の一部にせず、独立した層として扱います。
+
+Reason:
+
+- Prediction Engine は順位や買い目候補を作る責務を持つため。
+- Race Simulator は主導権、ライン、先行、捲り、差し、荒れやすさなど、展開を説明する責務を持つため。
+- 予想が外れたときに、順位評価の失敗と展開理解の失敗を分けて反省できるようにするため。
+
+Impact:
+
+- `src/ykp/simulation/` は将来 `src/ykp/prediction/` とは別に作る。
+- Race Simulator も Prediction Engine と同じく結果情報を参照しない。
+- Evaluation で、Prediction Engine の予想と Race Simulator の展開見立てを別々に照合できる余地を残す。
+
+## D009: Race Simulator の初期出力は確率ではなく score として扱う
+
+Decision:
+
+Race Simulator v0.3 では、`line_settlement_score`、`second_position_win_score`、`makuri_success_score`、`upset_score` などを本物の確率ではなく、初期の rate / score として扱います。
+
+Reason:
+
+- v0.3 では既存 CSV カラムだけを使うため、統計的な確率として扱うには根拠が不足しているため。
+- YKP はまず説明可能なルールベースの見立てを重視するため。
+- 将来的に結果照合と反省ログが蓄積された後、score を補正または確率化できるようにするため。
+
+Impact:
+
+- UI やレポートでは、v0.3 の値を「確率」と断定しない。
+- スコアの理由と情報不足理由を必ず残す。
+- 機械学習や統計的確率化は後の Phase で扱う。

@@ -4,7 +4,7 @@
 
 YKP は、競輪データを入力し、カテゴリ別に予想し、結果と照合し、反省を蓄積し、次の補正につなげる研究システムです。
 
-評価指標は `docs/METRICS.md`、初期 CSV 仕様は `docs/CSV_FORMAT.md`、用語定義は `docs/GLOSSARY.md` を参照します。開発優先順位は `docs/PRIORITY.md`、実装予定機能は `docs/FEATURES.md`、設計判断の履歴は `docs/DECISIONS.md` を参照します。
+評価指標は `docs/METRICS.md`、初期 CSV 仕様は `docs/CSV_FORMAT.md`、用語定義は `docs/GLOSSARY.md` を参照します。Race Simulator の設計は `docs/RACE_SIMULATOR.md` を参照します。開発優先順位は `docs/PRIORITY.md`、実装予定機能は `docs/FEATURES.md`、設計判断の履歴は `docs/DECISIONS.md` を参照します。
 
 ## 基本構成
 
@@ -123,7 +123,11 @@ YKP は以下の層に分けます。
 
 Race Simulator は、単一の予想スコアだけでなく、主導権、ライン、先行、捲り、差し、追込などの展開パターンを検討するための層です。
 
-初期実装では急がず、CSV読み込み、ログ追跡、評価、反省の基盤が安定した後に扱います。
+Race Simulator の目的は、順位だけでなく「展開を説明できる」出力を作ることです。v0.3 では既存 CSV カラムだけを使う前提にし、結果情報は参照しません。出力する値は本物の確率ではなく、初期は `rate` または `score` として扱います。
+
+ガールズは通常のライン前提ではなく、個人戦として扱います。`line_group` が欠損している場合は推定せず、情報不足としてコメントします。
+
+初期実装では急がず、CSV読み込み、ログ追跡、評価、反省の基盤が安定した後に扱います。SQLite、スクレイピング、機械学習は Race Simulator v0.3 の対象外です。
 
 ## Evaluation
 
@@ -236,6 +240,7 @@ src/
     data/
     domain/
     prediction/
+    simulation/
     evaluation/
     reflection/
     correction/
@@ -248,6 +253,8 @@ tests/
 
 - Data Input はデータを読むだけにする。
 - Prediction は結果データを知らない。
+- Race Simulator も結果データを知らない。
+- Race Simulator は Prediction Engine と分離し、展開の説明に責務を限定する。
 - Evaluation は予想と結果を照合する。
 - Reflection は評価結果から改善材料を作る。
 - Correction は反省をルール変更候補へ変換する。

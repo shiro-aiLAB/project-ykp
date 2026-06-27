@@ -78,8 +78,27 @@
 ## Race Simulator
 
 - [ ] Race Simulator
+- [ ] Race Simulator 設計書
+- [ ] SimulationResult 定義
+- [ ] Candidate 定義
+- [ ] PhaseComment 定義
+- [ ] 周回序盤フェーズコメント
+- [ ] 赤板フェーズコメント
+- [ ] 打鐘フェーズコメント
+- [ ] 最終ホームフェーズコメント
+- [ ] 最終バックフェーズコメント
+- [ ] 4角フェーズコメント
+- [ ] ゴールフェーズコメント
 - [ ] 想定ライン構成の入力
 - [ ] 主導権候補の推定
+- [ ] line_settlement_score
+- [ ] second_position_win_score
+- [ ] makuri_success_score
+- [ ] upset_score
+- [ ] confidence_score
+- [ ] insufficient_data_reasons
+- [ ] ガールズ個人戦モード
+- [ ] line_group 欠損時の情報不足コメント
 - [ ] 先行、捲り、差し、追込の展開候補生成
 - [ ] 展開パターン別の上位候補出力
 - [ ] Prediction Engine との比較
@@ -122,4 +141,3 @@
 - [ ] 補正前後比較レポート
 - [ ] ダッシュボード
 - [ ] Web画面
-
