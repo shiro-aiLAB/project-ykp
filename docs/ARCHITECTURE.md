@@ -4,7 +4,7 @@
 
 YKP は、競輪データを入力し、カテゴリ別に予想し、結果と照合し、反省を蓄積し、次の補正につなげる研究システムです。
 
-評価指標は `docs/METRICS.md`、初期 CSV 仕様は `docs/CSV_FORMAT.md`、用語定義は `docs/GLOSSARY.md` を参照します。Race Simulator の設計は `docs/RACE_SIMULATOR.md` を参照します。開発優先順位は `docs/PRIORITY.md`、実装予定機能は `docs/FEATURES.md`、設計判断の履歴は `docs/DECISIONS.md` を参照します。
+評価指標は `docs/METRICS.md`、初期 CSV 仕様は `docs/CSV_FORMAT.md`、用語定義は `docs/GLOSSARY.md` を参照します。Domain Model の設計は `docs/DOMAIN_MODEL.md`、Race Simulator の設計は `docs/RACE_SIMULATOR.md` を参照します。開発優先順位は `docs/PRIORITY.md`、実装予定機能は `docs/FEATURES.md`、設計判断の履歴は `docs/DECISIONS.md` を参照します。
 
 ## 基本構成
 
@@ -68,11 +68,12 @@ YKP は以下の層に分けます。
 主な概念:
 
 - Race
-- Entry
 - Player
+- Ability
+- Condition
 - Line
 - Prediction
-- Result
+- SimulationResult
 - Evaluation
 - Reflection
 - RuleVersion
@@ -85,6 +86,10 @@ YKP は以下の層に分けます。
 - ガールズ
 
 カテゴリごとに、評価ルールや補正係数を分けられるようにします。
+
+Domain Model は CSV、SQLite、pandas DataFrame に依存しません。Input 層が外部データを読み取り、検証し、`Race`、`Player`、`Line` などの意味あるオブジェクトへ変換します。
+
+Race Simulator と Prediction Engine は DataFrame を直接扱わず、Domain Model を入力として扱います。
 
 ## Prediction
 
@@ -252,8 +257,11 @@ tests/
 ## 境界のルール
 
 - Data Input はデータを読むだけにする。
+- Data Input は CSV や SQLite の行を Domain Model へ変換する。
+- Domain Model は CSV、SQLite、DataFrame に依存しない。
 - Prediction は結果データを知らない。
 - Race Simulator も結果データを知らない。
+- Race Simulator は Domain Model の `Race` を入力として扱う。
 - Race Simulator は Prediction Engine と分離し、展開の説明に責務を限定する。
 - Evaluation は予想と結果を照合する。
 - Reflection は評価結果から改善材料を作る。

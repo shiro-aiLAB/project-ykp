@@ -158,3 +158,40 @@ Impact:
 - UI やレポートでは、v0.3 の値を「確率」と断定しない。
 - スコアの理由と情報不足理由を必ず残す。
 - 機械学習や統計的確率化は後の Phase で扱う。
+
+## D010: Domain Model は DataFrame を直接扱わない
+
+Decision:
+
+YKP の中心ロジックは、pandas DataFrame を直接扱わず、Domain Model を扱います。
+
+Reason:
+
+- DataFrame は CSV や表形式データを扱うには便利だが、競輪の意味を表現する中心モデルとしては責務が広すぎるため。
+- Race Simulator や Prediction Engine に CSV カラム名、欠損処理、型変換を混ぜると保守しにくくなるため。
+- 入力元が CSV から SQLite や公開データへ変わっても、中心ロジックを壊さないため。
+
+Impact:
+
+- Data Input 層が CSV / SQLite / 公開データを Domain Model に変換する。
+- Race Simulator は `Race` オブジェクトを受け取る。
+- Prediction Engine も Domain Model を入力として扱う。
+- DataFrame の検査は Data Validator で行い、展開ロジックには持ち込まない。
+
+## D011: Domain Model は不変オブジェクトを基本とする
+
+Decision:
+
+Domain Model は、原則として不変オブジェクトとして設計します。
+
+Reason:
+
+- 予想時点の情報と結果確定後の情報を混ぜないため。
+- Prediction、SimulationResult、Evaluation、Reflection の履歴を後から検証できるようにするため。
+- 補正や再評価を行う場合も、元の予想や展開見立てを壊さないため。
+
+Impact:
+
+- 変更が必要な場合は既存オブジェクトを書き換えず、新しいオブジェクトとして表現する。
+- `Race`、`Player`、`Line`、`Prediction`、`SimulationResult` は、作成後に意味が変わらない前提で扱う。
+- 実装時は frozen dataclass などの利用を検討する。
