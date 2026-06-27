@@ -32,6 +32,7 @@ class SimulationResult:
     grade_category: str
     dominant_candidates: tuple[Candidate, ...] = field(default_factory=tuple)
     phase_comments: tuple[PhaseComment, ...] = field(default_factory=tuple)
+    development_comment: str | None = None
     line_settlement_score: float | None = None
     second_position_win_score: float | None = None
     makuri_success_score: float | None = None
@@ -41,4 +42,3 @@ class SimulationResult:
     third_candidates: tuple[Candidate, ...] = field(default_factory=tuple)
     confidence_score: float | None = None
     insufficient_data_reasons: tuple[str, ...] = field(default_factory=tuple)
-
