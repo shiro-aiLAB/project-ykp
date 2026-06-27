@@ -15,6 +15,18 @@ YKP は Yashiro Keirin Predictor の略称です。
 - スクレイピング
 - 機械学習
 
+## Data Validator v0.2
+
+Data Validator は、CSV Reader が読み込んだ `races` / `entries` / `results` のデータ品質を検査します。
+
+この段階では、以下の方針にします。
+
+- データ補完はしない
+- `race_id` / `player_id` の生成はしない
+- `results.csv` は任意入力として扱う
+- エラーと警告を Python オブジェクトの Validation Report として返す
+- JSON保存、SQLite保存、予想ロジック、スクレイピング、機械学習は実装しない
+
 ## Setup
 
 ```bash
@@ -36,4 +48,3 @@ data/sample/races.csv
 data/sample/entries.csv
 data/sample/results.csv
 ```
-
